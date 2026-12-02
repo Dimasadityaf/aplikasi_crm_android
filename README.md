@@ -2,6 +2,14 @@
 
 Aplikasi CRM (Customer Relationship Management) Android yang berjalan sepenuhnya **offline** di perangkat. Tidak ada login, sinkronisasi cloud, atau pengiriman data ke server. Cocok untuk mencatat calon customer, customer aktif, tahapan penawaran, dan nilai deal.
 
+## Pratinjau
+
+| Dashboard | Data CRM |
+| :---: | :---: |
+| <img src="docs/screenshots/dashboard.png" width="320" /> | <img src="docs/screenshots/data-crm.png" width="320" /> |
+
+> Data pada tangkapan layar adalah data contoh (fiktif), bukan data pelanggan asli.
+
 ## Fitur
 
 - **Dashboard** — KPI jumlah perusahaan, calon customer, customer aktif, dan rata-rata progres pipeline.
@@ -17,6 +25,14 @@ Aplikasi CRM (Customer Relationship Management) Android yang berjalan sepenuhnya
 - Jetpack Compose + Material 3
 - Room (penyimpanan lokal)
 - Gradle
+
+## Arsitektur
+
+- `MainActivity` + `CrmViewModel` (MVVM, `StateFlow` untuk seluruh state UI)
+- `CrmRepository` membungkus `CompanyDao`
+- `AppDatabase` (Room) menyimpan `CompanyEntity` pada tabel `companies`
+- Tiga layar: Dashboard (KPI), Data CRM (daftar + filter), Cadangan Lokal (impor/ekspor/reset)
+- Tambah/edit data lewat `CompanyFormBottomSheet` dengan validasi input
 
 ## Menjalankan
 
@@ -34,6 +50,12 @@ gradle assembleDebug
 ```
 
 APK hasil build ada di `app/build/outputs/apk/debug/app-debug.apk`.
+
+Pasang ke perangkat fisik yang terhubung lewat ADB:
+
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
 
 ## Tes
 
