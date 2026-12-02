@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -525,29 +526,30 @@ private fun MockupOutlinedField(
                     color = MockupTextSecondary
                 )
             }
-            OutlinedTextField(
+            BasicTextField(
                 value = value,
                 onValueChange = onValueChange,
-                placeholder = {
-                    Text(
-                        if (label != null && value.isBlank()) "$label\n$placeholder" else placeholder,
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            fontSize = 13.5.sp,
-                            color = MockupTextDark.copy(alpha = 0.85f)
-                        )
-                    )
-                },
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color.Transparent,
-                    unfocusedBorderColor = Color.Transparent,
-                    focusedContainerColor = Color.Transparent,
-                    unfocusedContainerColor = Color.Transparent
+                textStyle = MaterialTheme.typography.bodyMedium.copy(
+                    fontSize = 13.5.sp,
+                    color = MockupTextDark
                 ),
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .testTag(testTag)
+                    .testTag(testTag),
+                decorationBox = { innerTextField ->
+                    if (value.isBlank()) {
+                        Text(
+                            text = if (label != null) "$label\n$placeholder" else placeholder,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontSize = 13.5.sp,
+                                color = MockupTextDark.copy(alpha = 0.85f)
+                            )
+                        )
+                    }
+                    innerTextField()
+                }
             )
         }
     }
